@@ -9,5 +9,9 @@ package com.mycompany.practicaarquitecturas.modelo;
  * @author sebaa
  */
 public interface Humano {
+    //2 cosas
+    //Constantes -> FINAL Y UN VALOR
+    //METODOS DECLARADOS NO IMPLEMENTADOS TERMINAN EN ;
     
+    public void indentificacion();
 }
