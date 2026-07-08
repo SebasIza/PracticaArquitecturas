@@ -33,15 +33,19 @@ public class Estudiante extends Persona{
 
     @Override
     public String toString() {
-        return "Estudiante{" + "idEstudiante=" + idEstudiante + '}';
+        return "---Estudiante---" + "\n" + 
+                "nombres " + getNombre() + "\n" +
+                "apellidos " + getApellidos() + "\n" + 
+                "Cedula " + getCedula() + "\n"
+                + getDireccion();
     }
 
     @Override
     public void indentificacion() {
         System.out.println("Clase estudiante"); //La clase en donde esta utilizando el metodo
-        //Un calculco, un ciclo depende la regla de negocio
+        //Un calculo, un ciclo depende la regla de negocio
+        
     }
-    
     
     
 }
