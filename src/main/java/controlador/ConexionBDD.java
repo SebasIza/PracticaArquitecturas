@@ -21,11 +21,12 @@ public class ConexionBDD {
             //Manera de Conexión a la Base de Datos
             Class.forName("com.mysql.jdbc.Driver");
             //Parámetros de conexión url/usuario/clave en mysql
-            conexion=DriverManager.getConnection("jdbc:mysql://localhost/ArquitecturasPOO?autoReconnect=true&useSSL=false","root","basededatos");
+            conexion=DriverManager.getConnection("jdbc:mysql://localhost/arquitecturaspoo?autoReconnect=true&useSSL=false","root","basededatos");
             System.out.println("CONECTADO"); 
         } catch (ClassNotFoundException | SQLException e)//CAPTURAR ERRORES 
         {
              System.out.println("ERROR DE CONEXION A LA BASE DE DATOS");
+             System.out.println(e.getMessage());
         }
         return conexion;
     }

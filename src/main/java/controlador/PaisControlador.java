@@ -68,21 +68,86 @@ public class PaisControlador {
             
             while (res.next()) {
                 String[] listaPaises = new String[3];
-                //cada vez que el ciclo da una vuelta, se crea una cajita distinta.
+                //cada vez que el ciclo da una vuelta, se crea una caja distinta.
                 listaPaises[0] = res.getInt("idPais") + "";
                 listaPaises[1] = res.getString("nombre");
                 listaPaises[2] = res.getString("capital");
                 lregistros.add(listaPaises);
             }
-             ejecutar.close();
+            ejecutar.close();
             conectado.close();
             return lregistros;
         } catch (SQLException e) {
             System.out.println("------" + e);
         }
             return lregistros;
+    }   
+    
+    
+//    public void actualizarPais(String nombre) {
+//        try {    
+//            String nuevoPais = JOptionPane.showInputDialog("Ingrese el nuevo nombre del Pais");
+//            String nuevaCapital = JOptionPane.showInputDialog("Ingrese el nuevo nombre de la capital");
+//            String sentenciaSQL = "update paises set nombre = '" + nuevoPais + "', capital = '"  + nuevaCapital + "' where nombre = '" + nombre + "' ;";    
+//            ejecutar = conectado.prepareCall(sentenciaSQL);
+//            int res = ejecutar.executeUpdate();
+//            if (res > 0){
+//                JOptionPane.showMessageDialog(null, "Pais acualizado con exito");
+//            }
+//            else {
+//                JOptionPane.showMessageDialog(null, "El pais no se actualizo");
+//            }
+//            ejecutar.close();
+//            conectado.close();
+//        } catch (SQLException e) {
+//            System.out.println("-------" + e);
+//        } 
+//    }
+    
+
+    
+    public void actualizarPais(int idPais) {
+        
+        //el void solo hace una accion pero no devuelve nigun valor "ya hizo todo el trabajo por dentro"
+        try { //intentar hacer lo debajo y si sale algo mal salta el catch   
+            String nuevoPais = JOptionPane.showInputDialog("Ingrese el nuevo nombre del Pais");//se guarda en nuevoPais
+            String nuevaCapital = JOptionPane.showInputDialog("Ingrese el nuevo nombre de la capital");//se guarda en nuevaCapital
+            String sentenciaSQL = "update paises set nombre = '" + nuevoPais + "', capital = '"  + nuevaCapital + "' where idPais = '" + idPais + "' ;";    
+            //Update paises set nombre = 'Peru', capital 'Lima' where idPais = 3; 
+            ejecutar = conectado.prepareCall(sentenciaSQL);
+            int res = ejecutar.executeUpdate();//se guarda en el res tipo entero y revisa si el idPais ingresado existe entonces devuele 1 y si no existe devuelve 0
+            if (res > 0){ 
+                JOptionPane.showMessageDialog(null, "Pais acualizado con exito");
+            }
+            else {
+                JOptionPane.showMessageDialog(null, "El pais no se actualizo porque no existe en la base de datos");
+            }
+            ejecutar.close();
+            conectado.close();
+        } catch (SQLException e) {
+            System.out.println("-------" + e);
+        } 
     }
     
+    public void eliminarPais(String nombre) {
+        try {
+            String sentenciaSQL = "delete from paises where nombre = '" + nombre + "';";
+            //delete from paises where nombre = 'Ecuador' esto 
+            ejecutar = conectado.prepareCall(sentenciaSQL);
+            int res = ejecutar.executeUpdate();
+            if (res > 0){
+            JOptionPane.showMessageDialog(null, "El pais ha sido eliminado");
+            }
+            else {
+            JOptionPane.showMessageDialog(null, "El pais no se ha eliminado");
+            }
+        ejecutar.close();
+        conectado.close();
+        }catch (SQLException e) {
+            System.out.println("------" + e);
+        } 
+        
+    } 
     
     
 }
