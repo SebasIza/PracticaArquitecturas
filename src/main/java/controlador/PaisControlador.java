@@ -148,5 +148,30 @@ public class PaisControlador {
         
     } 
     
+    public String elegirPais() {
+    ArrayList<String[]> lpaises = obtenerPaises();
+    //Trae todos los países desde la base de datos.
+    Object[] nombrePaises = new Object[lpaises.size()];
+
+    int i = 0;
+    for (String[] pais : lpaises) {
+        nombrePaises[i] = pais[1];
+        i++;
+    //Crea un arreglo vacío del mismo tamaño. 
+    //Recorre cada país y guarda solo su nombre (posición 1) en el arreglo.
+    }
+
+    String paisElegido = (String) JOptionPane.showInputDialog(null,
+            "Seleccione el país",
+            "Lista de Países",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            nombrePaises,
+            nombrePaises[0]);
+
+    return paisElegido;
+}
+    
+    
     
 }
